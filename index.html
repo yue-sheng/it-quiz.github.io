@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0f766e">
+<title>信息技术会考刷题 · 学生端</title>
+<style>
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Helvetica Neue",Arial,sans-serif;
+    background:#f2f5f7;color:#1b2a2f;max-width:640px;margin:0 auto;
+    min-height:100vh;padding-bottom:34px;font-size:16px;line-height:1.6;
+  }
+  .nav{position:sticky;top:0;z-index:20;background:linear-gradient(135deg,#0f766e,#0d9488);
+    color:#fff;padding:14px 18px;display:flex;align-items:center;gap:10px;
+    border-radius:0 0 18px 18px;box-shadow:0 4px 14px rgba(15,118,110,.22)}
+  .nav .title{font-size:17px;font-weight:600;flex:1;text-align:center}
+  .nav .back{background:rgba(255,255,255,.18);border:0;color:#fff;padding:5px 12px;
+    border-radius:999px;font-size:13px;cursor:pointer;min-width:52px}
+  .nav .back:active{background:rgba(255,255,255,.32)}
+  .nav .ph{min-width:52px}
+  main{padding:16px}
+  .card{background:#fff;border-radius:16px;padding:18px;box-shadow:0 2px 10px rgba(16,42,50,.06);margin-bottom:14px}
+  .row3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .stat{background:#f0f7f6;border-radius:12px;padding:12px 6px;text-align:center;display:flex;flex-direction:column;align-items:center}
+  .stat b{font-size:22px;color:#0f766e;line-height:1.3}
+  .stat span{font-size:12px;color:#6b858a;margin-top:2px}
+  h2.sec{font-size:15px;margin:0 0 12px;color:#375054;font-weight:600}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{border:1px solid #d6e3e2;background:#fff;color:#3d5b60;padding:6px 13px;
+    border-radius:999px;font-size:13px;cursor:pointer}
+  .chip.on{background:#0f766e;border-color:#0f766e;color:#fff}
+  .btn{display:block;width:100%;border:0;border-radius:12px;padding:14px;font-size:16px;
+    font-weight:600;color:#fff;cursor:pointer;background:linear-gradient(135deg,#0f766e,#14b8a6);margin-top:10px}
+  .btn:active{opacity:.86}
+  .btn.ghost{background:#fff;color:#0f766e;border:1px solid #b9d8d5}
+  .btn.gray{background:#eef2f3;color:#5c7378;border:0}
+  .btn.danger{background:#fff;color:#c0392b;border:1px solid #e8c4bf}
+  .bar{height:6px;background:#e2ebeb;border-radius:999px;overflow:hidden;margin-bottom:14px}
+  .bar i{display:block;height:100%;background:linear-gradient(90deg,#14b8a6,#0f766e);width:0;transition:width .25s}
+  .meta{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:#6b858a;margin-bottom:10px}
+  .tag{background:#e8f4f2;color:#0f766e;padding:2px 9px;border-radius:6px;font-size:12px}
+  .qtext{font-size:17px;font-weight:600;line-height:1.7;white-space:pre-wrap;margin:4px 0 16px}
+  .opt{display:flex;gap:10px;align-items:flex-start;border:1.5px solid #e0e8e8;background:#fff;
+    border-radius:12px;padding:13px 14px;margin-bottom:10px;cursor:pointer;font-size:15px}
+  .opt .idx{flex:0 0 24px;height:24px;border-radius:50%;background:#eef2f3;color:#5c7378;
+    display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600}
+  .opt .txt{flex:1;white-space:pre-wrap}
+  .opt.on{border-color:#0f766e;background:#f0faf8}
+  .opt.on .idx{background:#0f766e;color:#fff}
+  .opt.right{border-color:#16a34a;background:#f2fbf5}
+  .opt.right .idx{background:#16a34a;color:#fff}
+  .opt.wrong{border-color:#dc2626;background:#fdf3f3}
+  .opt.wrong .idx{background:#dc2626;color:#fff}
+  .opt.lock{cursor:default}
+  .tip{margin-top:14px;padding:13px 14px;border-radius:12px;background:#f4f8f8;
+    border-left:3px solid #0f766e;font-size:14px;color:#375054;white-space:pre-wrap}
+  .tip b{color:#0f766e}
+  .res{text-align:center;padding:10px 0 4px}
+  .res .big{font-size:44px;font-weight:700;color:#0f766e;line-height:1.1}
+  .res .sub{color:#6b858a;font-size:14px;margin-top:6px}
+  .wlist .item{border-bottom:1px solid #eef2f3;padding:12px 0}
+  .wlist .item:last-child{border-bottom:0}
+  .wlist .qq{font-size:15px;font-weight:600;white-space:pre-wrap;margin-bottom:6px}
+  .wlist .aa{font-size:13px;color:#5c7378;white-space:pre-wrap}
+  .wlist .aa em{color:#16a34a;font-style:normal}
+  .empty{text-align:center;color:#93a7ab;font-size:14px;padding:26px 0}
+  .foot{text-align:center;font-size:12px;color:#a8b8bc;margin-top:6px}
+  .qitem{display:flex;gap:10px;align-items:center;padding:11px 0;border-bottom:1px solid #eef2f3}
+  .qitem:last-child{border-bottom:0}
+  .qitem .info{flex:1;min-width:0}
+  .qitem .qt{font-size:14px;font-weight:600;line-height:1.5;display:-webkit-box;
+    -webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .qitem .qm{font-size:12px;color:#93a7ab;margin-top:3px}
+  .mini{border:1px solid #d6e3e2;background:#fff;color:#3d5b60;border-radius:8px;
+    padding:5px 10px;font-size:13px;cursor:pointer;white-space:nowrap}
+  .mini.red{color:#c0392b;border-color:#e8c4bf}
+  label.fl{display:block;font-size:13px;color:#5c7378;margin:12px 0 5px}
+  input.fi,select.fi,textarea.fi{width:100%;border:1px solid #d6e3e2;border-radius:10px;
+    padding:10px 12px;font-size:15px;font-family:inherit;background:#fbfdfd;color:#1b2a2f}
+  textarea.fi{resize:vertical;min-height:80px}
+  input.fi:focus,select.fi:focus,textarea.fi:focus{outline:none;border-color:#0f766e;background:#fff}
+  .hint{font-size:12px;color:#93a7ab;line-height:1.8;background:#f7fafa;border-radius:10px;
+    padding:10px 12px;margin-top:10px;white-space:pre-wrap}
+  .okmsg{background:#eafaf1;color:#15803d;font-size:13px;padding:9px 12px;border-radius:10px;margin-top:10px}
+  /* 试卷 */
+  .p-title{font-size:18px;font-weight:700;text-align:center;margin-bottom:6px;color:#12333a;line-height:1.5}
+  .p-sub{font-size:13px;color:#5c7378;text-align:center;margin-bottom:4px}
+  .p-note{font-size:13px;color:#5c7378;border-top:1px dashed #d6e3e2;border-bottom:1px dashed #d6e3e2;padding:8px 0;margin:10px 0 16px}
+  .p-item{margin-bottom:16px;page-break-inside:avoid;break-inside:avoid}
+  .p-q{font-size:15px;line-height:1.7;white-space:pre-wrap;font-weight:600}
+  .p-opts{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:6px;font-size:14px;color:#375054}
+  .p-opt{display:inline-block}
+  .p-ans{font-size:13px;color:#375054;padding:7px 0;border-bottom:1px dashed #eef2f3;white-space:pre-wrap}
+  .p-ans:last-child{border-bottom:0}
+  .ans-page{page-break-before:always;break-before:page}
+  @media print{
+    .nav,.btn,.mini,.foot,.no-print,.hint{display:none !important}
+    body{background:#fff;max-width:none;padding:0;font-size:13px}
+    main{padding:0}
+    .card{box-shadow:none;border:0;padding:0;margin-bottom:12px}
+    .p-title{font-size:16px}
+  }
+  .ex-item{border-bottom:1px dashed #eef2f3;padding:14px 0}
+  .ex-item:last-child{border-bottom:0}
+  .ex-t{font-size:15px;font-weight:600;color:#12333a}
+  .ex-mat{font-size:14px;color:#375054;background:#f7fafa;border-radius:10px;padding:10px 12px;margin:8px 0;line-height:1.7}
+  .ex-sub{font-size:14px;margin:7px 0;line-height:1.75;color:#1b2a2f}
+  .ex-ans{font-size:13px;color:#375054;background:#f0faf8;border-left:3px solid #0f766e;border-radius:8px;padding:10px 12px;margin-top:8px;white-space:pre-wrap;line-height:1.7}
+  @media print{ .ex-ans{background:#fafafa;border-left:3px solid #999} }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <button class="back" id="backBtn" style="visibility:hidden" onclick="goHome()">返回</button>
+  <div class="title" id="navTitle">信息技术会考刷题 · 学生端</div>
+  <div class="ph"></div>
+</header>
+
+<main id="app"></main>
+
+<script>
+/* =========================================================
+   题库：河南省普通高中信息技术学业水平合格性考试范围（必修1 数据与计算 + 必修2 信息系统与社会）
+   t: single 单选 / judge 判断 | o 选项 | a 正确项下标(0起) | tag 知识点 | tip 解析
+   ========================================================= */
+const DEFAULT_BANK = [{"t": "single", "tag": "数据与编码", "q": "4 位二进制数能表示的最大十进制数是（　）", "o": ["7", "15", "16", "255"], "a": 1, "tip": "4 位全为 1 即 1111，等于 2 的 4 次方减 1，即 15。", "id": "q1"}, {"t": "single", "tag": "数据与编码", "q": "一幅 8 色位图图像，每个像素点至少需要用几位二进制表示（　）", "o": ["3 位", "8 位", "1 位", "24 位"], "a": 0, "tip": "颜色数为 8，满足 2 的 n 次方等于 8，得 n=3，即每像素 3 位。", "id": "q2"}, {"t": "single", "tag": "数据与编码", "q": "在标准 ASCII 码表中，大写字母 B 对应的二进制编码是（　）", "o": ["1000001", "1000010", "1000011", "1100001"], "a": 1, "tip": "大写 A 的十进制编码是 65（1000001），B 是 66（1000010）。", "id": "q3"}, {"t": "single", "tag": "数据与编码", "q": "把十进制整数转换为二进制数，通常采用的方法是（　）", "o": ["按权展开求和", "除 2 反向取余，直到商为 0", "乘 2 取余，直到得到整数", "取三合一，不足左侧补 0"], "a": 1, "tip": "十进制转二进制用“除 2 取余、逆序排列”；二进制转十进制才用按权展开求和。", "id": "q4"}, {"t": "single", "tag": "数据与编码", "q": "某字体库中每个汉字的字形码用 32×32 点阵存储，存储一个汉字字形码需要的字节数是（　）", "o": ["32", "64", "128", "1024"], "a": 2, "tip": "32×32＝1024 个点，每个点 1 位，共 1024 bit ÷ 8＝128 字节。", "id": "q5"}, {"t": "single", "tag": "数据与编码", "q": "要用二进制给全国 31 个省市自治区直辖市编号，至少需要的二进制位数是（　）", "o": ["3 位", "4 位", "5 位", "6 位"], "a": 2, "tip": "4 位最多表示 16 种，不够；2 的 5 次方等于 32，可以覆盖 31 个编号。", "id": "q6"}, {"t": "single", "tag": "数据与编码", "q": "下列属于常见有损压缩音频格式的是（　）", "o": ["BMP", "AVI", "APE", "MP3"], "a": 3, "tip": "MP3 舍弃人耳不敏感的成分实现高压缩比；BMP 是位图，AVI 是视频，APE 是无损音频。", "id": "q7"}, {"t": "single", "tag": "数据与编码", "q": "下列属于常见有损压缩图像格式的是（　）", "o": ["WAV", "JPG", "BMP", "PNG"], "a": 1, "tip": "JPG 为有损压缩；BMP 一般不压缩，PNG 为无损压缩，WAV 是音频格式。", "id": "q8"}, {"t": "single", "tag": "数据与编码", "q": "一幅黑白二值图像（只有黑白两色）中，每个像素至少需要几位二进制表示（　）", "o": ["1 位", "3 位", "8 位", "24 位"], "a": 0, "tip": "两种颜色只需 1 位：0 表示白、1 表示黑。", "id": "q9"}, {"t": "single", "tag": "数据与编码", "q": "一段时长 30 秒的未压缩音频，双声道、16 位采样位数、采样频率 44.1kHz，数据量最接近（　）", "o": ["约 2MB", "约 5MB", "约 10MB", "约 21MB"], "a": 1, "tip": "数据量=采样频率×量化位数×声道数÷8×时长＝44100×16×2÷8×30≈5.29MB。", "id": "q10"}, {"t": "single", "tag": "数据与编码", "q": "某同学拍摄的活动视频每个约 200MB，移动硬盘还剩 1TB 可用空间，理论上最多可存约（　）个", "o": ["5", "50", "500", "5000"], "a": 3, "tip": "1TB＝1024GB＝1048576MB，除以 200 约等于 5243，取 5000 个。", "id": "q11"}, {"t": "single", "tag": "数据与编码", "q": "关于汉字编码，下列表述正确的是（　）", "o": ["“国”比“中”笔画多，字形码占用空间也更大", "“中”笔画少，汉字编码只需一个字节", "“国”也能用 ASCII 码表示", "“中”的输入码可以有多种，但在 GB2312 中的编码是唯一的"], "a": 3, "tip": "同一字体的点阵字形码大小固定，与笔画多少无关；汉字不能用单字节 ASCII 表示；输入码可多种，机内码唯一。", "id": "q12"}, {"t": "single", "tag": "数据与信息", "q": "下列关于数据和信息的说法，正确的是（　）", "o": ["无需加工即可从数据中提炼信息", "数据是信息的符号表示", "数据的价值等同于信息的价值", "信息是对客观事物属性的描述"], "a": 1, "tip": "数据是信息的符号表示或载体，信息是加工后有意义的内容；对客观事物属性的描述是数据。", "id": "q13"}, {"t": "single", "tag": "数据与信息", "q": "下列关于数据的说法，不正确的是（　）", "o": ["数据是对客观事物属性的描述", "计算机中的数据都以二进制形式存储", "观看在线影视时点播的视频是数据", "通过网络查询得到的数据就是直接数据"], "a": 3, "tip": "网上查询到的数据多经过他人加工处理，属于间接数据。", "id": "q14"}, {"t": "single", "tag": "数据与信息", "q": "到 2025 年全球每天预计产生 463 艾字节数据，相当于 2 亿多张 DVD。这突出体现大数据最重要的特征是（　）", "o": ["多样性", "巨量性", "迅变性", "价值性"], "a": 1, "tip": "数据规模极大体现巨量性（Volume）。", "id": "q15"}, {"t": "single", "tag": "数据与信息", "q": "所有能输入到计算机中并能被计算机程序处理的符号，统称为（　）", "o": ["数据", "信息", "知识", "智慧"], "a": 0, "tip": "这是数据的定义；信息是加工后对人有意义的内容。", "id": "q16"}, {"t": "judge", "tag": "数据与信息", "q": "间接数据一般已经过加工处理，使用起来通常比直接数据更方便。", "o": ["正确", "错误"], "a": 0, "tip": "直接数据是原始采集所得，需整理；间接数据经加工，通常更易直接使用。", "id": "q17"}, {"t": "single", "tag": "算法与程序", "q": "从广义上讲，算法是指（　）", "o": ["数学的计算公式", "程序设计语言的语句序列", "流程图", "解决一类特定问题而采取的确定的、有限的步骤"], "a": 3, "tip": "算法是解决问题的方法与步骤，不是某段代码或某种图示。", "id": "q18"}, {"t": "single", "tag": "算法与程序", "q": "下列对算法的描述，不正确的是（　）", "o": ["算法必须有一个或多个输出", "算法可以用流程图、伪代码、自然语言来描述", "算法是解决问题的方法和步骤", "算法具有不确定性，可以有无限个步骤"], "a": 3, "tip": "算法具有有穷性，步骤必须有限且确定，不能无限、不能含糊。", "id": "q19"}, {"t": "single", "tag": "算法与程序", "q": "有些洗衣机根据衣物重量自动设定水位，算法描述为“如果衣物重量属于范围 1，则设为第一挡水量；否则如果属于范围 2……否则报警提示超重”。这种算法描述方法属于（　）", "o": ["伪代码", "自然语言", "机器语言", "人工语言"], "a": 1, "tip": "用日常中文语句描述步骤，属于自然语言；伪代码是介于自然语言与编程语言之间的形式。", "id": "q20"}, {"t": "single", "tag": "算法与程序", "q": "随机输入一个整数，判断它是偶数还是奇数，设计算法时采用的基本控制结构是（　）", "o": ["逻辑结构", "顺序结构", "分支（选择）结构", "循环结构"], "a": 2, "tip": "按“能否被 2 整除”的判断结果选不同路径，属于分支结构。", "id": "q21"}, {"t": "single", "tag": "算法与程序", "q": "利用计算机解决问题的一般过程是（　）", "o": ["抽象与建模→编写程序→设计算法→调试运行", "抽象与建模→设计算法→编写程序→调试运行", "设计算法→抽象与建模→编写程序→调试运行", "抽象与建模→设计算法→调试运行→编写程序"], "a": 1, "tip": "先抽象建模、再设计算法、然后编写程序，最后调试运行。", "id": "q22"}, {"t": "single", "tag": "算法与程序", "q": "算法的三种基本控制结构是（　）", "o": ["顺序结构、分支（选择）结构、循环结构", "输入结构、输出结构、存储结构", "逻辑结构、物理结构、数据结构", "顺序结构、嵌套结构、递归结构"], "a": 0, "tip": "任何算法都可由顺序、选择、循环三种基本结构组合实现。", "id": "q23"}, {"t": "single", "tag": "算法与程序", "q": "在 Python 中，表达式 \"2\"+\"*\"+\"3\"+\"4\" 的运行结果是（　）", "o": ["10", "14", "2*3+4", "2*34"], "a": 2, "tip": "引号内是字符串，加号对字符串表示连接，结果是字符串 2*3+4，并不做算术运算。", "id": "q24"}, {"t": "single", "tag": "算法与程序", "q": "在 Python 中，表达式 30+2**5//3-2 的运行结果是（　）", "o": ["28", "32", "38", "41"], "a": 2, "tip": "先算 2**5=32，再整除 3 得 10，即 30+10-2=38。", "id": "q25"}, {"t": "single", "tag": "算法与程序", "q": "某班用列表 late 记录本周每天迟到人数，late=[7,5,3,4]，执行语句 late.insert(2,6) 后，late 的值是（　）", "o": ["[7,5,6,3,4]", "[7,5,3,6,4]", "[7,5,3,4,6]", "[7,6,5,3,4]"], "a": 0, "tip": "insert(2,6) 把 6 插到下标 2 的位置，原下标 2 及之后的元素整体后移。", "id": "q26"}, {"t": "single", "tag": "算法与程序", "q": "执行代码：score=85；if score>=90: 输出“优秀”；elif score>=80: 输出“良好”；elif score>=60: 输出“及格”。运行结果是（　）", "o": ["优秀", "良好", "及格", "没有输出"], "a": 1, "tip": "85 不满足 ≥90，满足 ≥80，输出“良好”后整个多分支结构立即结束。", "id": "q27"}, {"t": "single", "tag": "算法与程序", "q": "关于 Python 多分支结构，下列说法正确的是（　）", "o": ["所有分支都会被依次执行", "条件从上到下判断，命中一个即跳出整个结构", "elif 必须写成 else if", "最多只能写 3 个分支"], "a": 1, "tip": "多分支按顺序判断，一旦成立就执行并结束，因此条件的先后顺序会影响结果。", "id": "q28"}, {"t": "single", "tag": "算法与程序", "q": "在 Python 中，表达式 5%2 与 5//2 的值分别是（　）", "o": ["2 和 1", "1 和 2", "2 和 2", "1 和 1"], "a": 1, "tip": "% 求余数得 1，// 整除取商的整数部分得 2。", "id": "q29"}, {"t": "single", "tag": "算法与程序", "q": "在 Python 中，range(1,5) 生成的整数序列是（　）", "o": ["1,2,3,4,5", "1,2,3,4", "0,1,2,3,4", "2,3,4,5"], "a": 1, "tip": "range 取左含右不含，从 1 开始到 4 结束。", "id": "q30"}, {"t": "single", "tag": "算法与程序", "q": "要计算 1+2+3+…+100 的和，最适合使用的控制结构是（　）", "o": ["顺序结构", "分支结构", "循环结构", "嵌套选择结构"], "a": 2, "tip": "重复执行 100 次累加，属于典型的循环结构。", "id": "q31"}, {"t": "judge", "tag": "算法与程序", "q": "Python 中通过 input() 获取的输入内容默认是字符串类型。", "o": ["正确", "错误"], "a": 0, "tip": "需要参与算术运算时，要用 int() 或 float() 转换类型。", "id": "q32"}, {"t": "judge", "tag": "算法与程序", "q": "同一层次的 Python 语句缩进量必须一致，否则会报语法错误。", "o": ["正确", "错误"], "a": 0, "tip": "Python 用缩进表示代码块层次，缩进不一致会导致 IndentationError。", "id": "q33"}, {"t": "judge", "tag": "算法与程序", "q": "算法可以没有输出，但必须有输入。", "o": ["正确", "错误"], "a": 1, "tip": "算法可以没有输入，但至少要有一个或多个输出，否则无法得到结果。", "id": "q34"}, {"t": "single", "tag": "人工智能与物联网", "q": "下列关于一款手机功能的描述中，应用了人工智能技术的是（　）①指纹解锁 ②视频播放 ③3D 人脸解锁 ④5000 万像素摄像头 ⑤256G 存储空间", "o": ["①②③", "①③", "③④⑤", "①②③④⑤"], "a": 1, "tip": "指纹解锁、3D 人脸解锁都是模式识别类人工智能应用；摄像头像素、存储容量只是硬件参数。", "id": "q35"}, {"t": "single", "tag": "人工智能与物联网", "q": "高速公路不停车收费系统（ETC）主要应用的技术是（　）", "o": ["车型识别", "人脸识别", "车牌识别", "射频识别"], "a": 3, "tip": "ETC 靠车载射频标签与车道设备无线交互完成识别与扣费，属于射频识别。", "id": "q36"}, {"t": "single", "tag": "人工智能与物联网", "q": "人脸识别验证系统主要使用了（　）", "o": ["OCR 技术", "视频处理技术", "图像合成技术", "图像识别技术"], "a": 3, "tip": "人脸识别属于图像识别（模式识别）的应用。", "id": "q37"}, {"t": "single", "tag": "人工智能与物联网", "q": "机器翻译软件把中文自动翻译成英文，主要使用了人工智能领域中的（　）", "o": ["自然语言处理技术", "图像识别技术", "数据分析技术", "虚拟现实技术"], "a": 0, "tip": "对语言文字的理解与生成属于自然语言处理。", "id": "q38"}, {"t": "single", "tag": "人工智能与物联网", "q": "用户把微信账号与智能空调绑定，通过网络在手机上查看空调状态并远程控制，主要采用的技术是（　）", "o": ["虚拟现实技术", "物联网技术", "云计算技术", "多媒体技术"], "a": 1, "tip": "物品联网、远程感知与控制是物联网的典型特征。", "id": "q39"}, {"t": "single", "tag": "人工智能与物联网", "q": "智能扫地机器人能探测周围环境、自动躲避障碍物，主要应用了信息技术中的（　）", "o": ["微电子技术", "计算机技术", "通信技术", "传感技术"], "a": 3, "tip": "通过传感器感知距离与环境信息，是传感技术的应用。", "id": "q40"}, {"t": "single", "tag": "人工智能与物联网", "q": "指纹考勤机通过提取指纹特征进行身份识别，正确的工作流程是（　）①指纹图像采集 ②匹配成功后记录签到并提示 ③指纹特征值匹配 ④指纹特征提取", "o": ["①④②③", "①③④②", "①②④③", "①④③②"], "a": 3, "tip": "先采集图像，再提取特征，然后与库中特征匹配，成功后记录签到。", "id": "q41"}, {"t": "single", "tag": "人工智能与物联网", "q": "下列应用中，不涉及人工智能技术的是（　）", "o": ["图片识别文字", "手机指纹解锁", "打印机打印照片", "手机语音识别输入文字"], "a": 2, "tip": "打印机按指令输出图像不涉及智能识别与学习。", "id": "q42"}, {"t": "single", "tag": "人工智能与物联网", "q": "云计算技术是指（　）", "o": ["对文本、图像、声音、动画、视频等多种媒体信息进行采集、存储、加工和集成的技术", "通过大量客户端获取病毒信息并分发解决方案的技术", "通过分布处理和并行处理的方式，把计算资源放在网络中供多个终端共同分享使用", "把任何物品与互联网连接起来实现智能识别、跟踪与管理的技术"], "a": 2, "tip": "云计算的核心是计算资源的网络化共享；D 描述的是物联网，A 是多媒体技术。", "id": "q43"}, {"t": "single", "tag": "人工智能与物联网", "q": "关于 5G 技术，下列说法错误的是（　）", "o": ["随着 5G 发展，人类可能进入万物互联时代", "5G 可为虚拟现实、自动驾驶提供支撑", "5G 主要只是提高了传输速度，与人工智能、物联网无关", "5G 有助于推动智慧城市、智慧校园建设"], "a": 2, "tip": "5G 的高速率、低时延、大连接是人工智能与物联网落地的重要基础。", "id": "q44"}, {"t": "single", "tag": "人工智能与物联网", "q": "智能手表与手机连接，通过 APP 显示数据并同步到云平台长期存储，两者的连接主要依靠（　）", "o": ["红外数据传输", "移动互联网", "Wi-Fi", "蓝牙技术"], "a": 3, "tip": "近距离低功耗设备间的短距离连接，主要使用蓝牙。", "id": "q45"}, {"t": "single", "tag": "人工智能与物联网", "q": "下列应用中使用了人工智能技术的是（　）①网银转账购买商品 ②无人驾驶汽车 ③人脸识别考勤 ④手机播放视频 ⑤热水器按设定温度自动加热", "o": ["①②", "②③", "①②③", "②③⑤"], "a": 1, "tip": "无人驾驶、人脸识别属于智能感知与决策；⑤只是按设定值自动控制，属于简单自动控制。", "id": "q46"}, {"t": "single", "tag": "信息系统", "q": "软件开发的流程一般包括可行性分析、（　）、概要设计和详细设计、编码、测试等环节", "o": ["需求分析", "设备购置", "硬件安装", "功能设计"], "a": 0, "tip": "标准流程为可行性分析→需求分析→概要设计→详细设计→编码→测试。", "id": "q47"}, {"t": "single", "tag": "信息系统", "q": "下列选项中属于操作系统的是（　）", "o": ["WPS 2019", "Windows 11", "Python 3.9", "Access 2007"], "a": 1, "tip": "Windows 是系统软件中的操作系统，其余均为应用软件或开发工具。", "id": "q48"}, {"t": "single", "tag": "信息系统", "q": "计算机存储器系统中，断电后会丢失数据的是（　）", "o": ["随机存储器 RAM", "只读存储器 ROM", "硬盘", "U 盘"], "a": 0, "tip": "RAM 是内存，断电内容即丢失；ROM、硬盘、U 盘可长期保存数据。", "id": "q49"}, {"t": "single", "tag": "信息系统", "q": "一个完整的信息系统通常由（　）组成", "o": ["只有硬件", "硬件、软件、数据、通信网络、用户与规程", "只有软件和数据", "只有计算机和打印机"], "a": 1, "tip": "信息系统是人机交互系统，除软硬件外还包括数据、网络和人员、制度规范。", "id": "q50"}, {"t": "single", "tag": "信息系统", "q": "数据分析报告是数据分析结论的有效承载，下列不属于数据分析报告作用的是（　）", "o": ["详细记录项目实施的各项日志", "总结数据分析的项目", "呈现数据分析的结果", "为决策者提供决策依据"], "a": 0, "tip": "流水式的实施日志不是报告的作用，报告重在总结、呈现结果并支撑决策。", "id": "q51"}, {"t": "single", "tag": "信息系统", "q": "要获取自然界中雷鸣声的素材，下列最适合的采集工具是（　）", "o": ["扫描仪", "红外传感器", "打印机", "录音笔"], "a": 3, "tip": "声音采集使用录音设备，扫描仪用于纸质图像，传感器用于感知物理量。", "id": "q52"}, {"t": "single", "tag": "信息系统", "q": "利用计算机对文本、图形图像、影视等进行处理，这属于计算机在（　）方面的应用", "o": ["科学计算", "数据处理", "生产控制", "模式识别"], "a": 1, "tip": "这类信息加工处理属于数据处理（信息处理）应用。", "id": "q53"}, {"t": "single", "tag": "信息系统", "q": "信息系统的基本工作过程一般包括（　）", "o": ["输入、处理、存储、输出、控制", "复制、粘贴、删除", "采集、打印、关机", "加密、解密、备份"], "a": 0, "tip": "信息系统围绕数据的输入、处理、存储、输出并加以控制与反馈。", "id": "q54"}, {"t": "judge", "tag": "信息系统", "q": "WPS 办公软件属于应用软件，而 Windows 属于系统软件。", "o": ["正确", "错误"], "a": 0, "tip": "操作系统是系统软件的核心，办公软件面向具体应用需求。", "id": "q55"}, {"t": "judge", "tag": "信息系统", "q": "计算机内部的数据都是以二进制形式存储和处理的。", "o": ["正确", "错误"], "a": 0, "tip": "二进制易于用电子器件的两种状态表示，是计算机的底层存储形式。", "id": "q56"}, {"t": "single", "tag": "网络与安全", "q": "下列关于防火墙的描述，不正确的是（　）", "o": ["防火墙可以确保屏障内的网络不易受到非法入侵", "防火墙能够完全防止传送已被病毒感染的软件和文件", "防火墙能对非法的外部访问进行过滤", "防火墙实际上是一种隔离技术"], "a": 1, "tip": "防火墙按规则过滤访问，无法查杀病毒，也挡不住所有带毒文件。", "id": "q57"}, {"t": "single", "tag": "网络与安全", "q": "下列行为中，会增加计算机感染病毒风险的是（　）", "o": ["经常打开不明来源的链接", "定期对系统进行备份", "安装杀毒软件并及时更新", "定时重启计算机"], "a": 0, "tip": "不明链接常是木马病毒的传播载体。", "id": "q58"}, {"t": "single", "tag": "网络与安全", "q": "从信息安全角度看，下列口令中安全性相对较高、比较适合作为密码的是（　）", "o": ["MSN5/APP#8", "20041006", "13869998866", "ABCDEF"], "a": 0, "tip": "长度足够并混合大小写、数字、符号，且不含生日、手机号等易猜信息。", "id": "q59"}, {"t": "single", "tag": "网络与安全", "q": "下列使用 Wi-Fi 的做法中，错误的是（　）", "o": ["使用公共 Wi-Fi 时尽量不使用网络支付", "慎重使用没有密码的陌生 Wi-Fi", "为节省流量使用“蹭网”软件破解他人 Wi-Fi 密码", "尽量选择可靠机构提供的、有验证机制的 Wi-Fi"], "a": 2, "tip": "破解他人无线密码属于违法行为，也易落入钓鱼热点陷阱。", "id": "q60"}, {"t": "single", "tag": "网络与安全", "q": "关于在网络空间中交流，下列说法错误的是（　）", "o": ["不随意公开自己和同学的姓名、学校、住址等信息", "未经允许不公开与朋友的聊天截屏", "不制作、转发丑化同学形象的图片", "把辱骂自己的人姓名、地址等信息提供给网友"], "a": 3, "tip": "随意披露他人信息侵犯隐私权，也可能引发网络暴力。", "id": "q61"}, {"t": "single", "tag": "网络与安全", "q": "关于 IP 地址，下列说法正确的是（　）", "o": ["IPv4 地址由 12 位十进制数组成", "192.269.1.66 可以作为 IPv4 地址使用", "IPv6 地址由 64 位二进制数组成", "公网 IP 是可以在互联网上公开使用、被直接访问的地址"], "a": 3, "tip": "IPv4 为 32 位二进制、分 4 段十进制；每段不超过 255；IPv6 为 128 位。", "id": "q62"}, {"t": "single", "tag": "网络与安全", "q": "某校局域网采用 255.255.255.0 作为子网掩码，若每台终端都使用固定 IP 管理，该网络最多可连接的终端设备数约为（　）", "o": ["64 台", "126 台", "254 台", "255 台"], "a": 2, "tip": "/24 共 256 个地址，去掉网络地址和广播地址，剩 254 个可用。", "id": "q63"}, {"t": "single", "tag": "网络与安全", "q": "子网掩码 255.255.255.0 对应的 CIDR 前缀是（　）", "o": ["/16", "/24", "/25", "/8"], "a": 1, "tip": "255.255.255.0 是 24 个 1 加 8 个 0，记作 /24。", "id": "q64"}, {"t": "single", "tag": "网络与安全", "q": "计算机病毒的传播途径可能是（　）①电子邮件 ②U 盘 ③光盘 ④免费共享软件 ⑤生病的人", "o": ["①②③④", "①②③⑤", "①②④⑤", "①②③④⑤"], "a": 0, "tip": "病毒通过文件拷贝、传输与执行传播，与人体生病无关。", "id": "q65"}, {"t": "judge", "tag": "网络与安全", "q": "网址以 https 开头的网站，提供了比以 http 开头的网站更安全的数据传输通路。", "o": ["正确", "错误"], "a": 0, "tip": "https 在传输层加入加密与身份认证，可防止数据被窃听篡改。", "id": "q66"}, {"t": "judge", "tag": "网络与安全", "q": "登录 APP 需要输入密码，这属于网络安全中的身份认证技术。", "o": ["正确", "错误"], "a": 0, "tip": "密码认证是最常见的静态口令身份认证方式。", "id": "q67"}, {"t": "single", "tag": "数据分析", "q": "导航地图把后台收集的交通数据以颜色、图标等直观方式呈现，这种技术称为（　）", "o": ["大数据存储与管理技术", "大数据分析与挖掘技术", "大数据可视化与应用技术", "大数据预处理技术"], "a": 2, "tip": "把结果以形象直观的图形方式呈现，属于可视化。", "id": "q68"}, {"t": "single", "tag": "数据分析", "q": "要把收集到的美食评价按类别突出呈现，最有效的可视化类型是（　）", "o": ["饼图", "词云图", "柱形图", "折线图"], "a": 1, "tip": "词云图按词频突出关键词，适合文本类内容的分类展示。", "id": "q69"}, {"t": "single", "tag": "数据分析", "q": "要了解某地区水库蓄水情况，下列数据处理环节的正确顺序是（　）①对比黄河流域与长江流域数据 ②用柱形图呈现蓄水量 ③从权威网站获取数据 ④对数据整理纠错并统一格式", "o": ["①②③④", "③④①②", "③④②①", "④③②①"], "a": 1, "tip": "先采集（③），再清洗整理（④），然后分析对比（①），最后可视化（②）。", "id": "q70"}, {"t": "single", "tag": "数据分析", "q": "把采集到的数据进行清洗、集成、变换、规约等处理，这属于（　）", "o": ["大数据存储与管理", "大数据分析与挖掘", "大数据可视化与应用", "大数据预处理"], "a": 3, "tip": "清洗、集成、变换、规约都是数据预处理（数据清洗）的典型工作。", "id": "q71"}, {"t": "single", "tag": "数据分析", "q": "将两个或两个以上的数据进行比较，分析差异并揭示规律，这种分析方法称为（　）", "o": ["对比分析法", "平均分析法", "结构分析法", "漏斗分析法"], "a": 0, "tip": "横向、纵向比较不同对象或不同时期的数据，属于对比分析法。", "id": "q72"}, {"t": "single", "tag": "数据分析", "q": "要反映某地近十年空气质量的变化趋势，最适合的图表是（　）", "o": ["饼图", "折线图", "雷达图", "词云图"], "a": 1, "tip": "折线图直观表现数据随时间变化的趋势。", "id": "q73"}, {"t": "single", "tag": "数据分析", "q": "在农业生产中，利用传感器监测光照、温度、二氧化碳等数据，属于大数据处理的（　）环节", "o": ["获取", "存储", "挖掘分析", "最终应用与服务"], "a": 0, "tip": "传感器采集原始数据，属于数据获取阶段。", "id": "q74"}, {"t": "judge", "tag": "数据分析", "q": "数据分析方法只有对比分析法和平均分析法两种。", "o": ["正确", "错误"], "a": 1, "tip": "还有结构分析法、漏斗分析法、相关分析、聚类分析等多种方法。", "id": "q75"}, {"t": "judge", "tag": "数据分析", "q": "两组数据存在相关性，就可以直接断定二者之间存在因果关系。", "o": ["正确", "错误"], "a": 1, "tip": "相关不等于因果，还需结合业务背景与其他证据验证。", "id": "q76"}, {"t": "single", "tag": "信息社会", "q": "信息社会的四大特征一般不包括（　）", "o": ["信息经济", "网络社会", "在线政府", "工业主导"], "a": 3, "tip": "信息社会四大特征为信息经济、网络社会、在线政府、数字生活。", "id": "q77"}, {"t": "single", "tag": "信息社会", "q": "景区提供免费 Wi-Fi、收款码、5G 覆盖、游览车 GPS 定位、车牌自动识别缴费等服务，这主要体现了信息社会的（　）", "o": ["网络社会", "在线政府", "数字生活", "信息经济"], "a": 2, "tip": "数字化渗透到日常消费与出行场景，体现数字生活特征。", "id": "q78"}, {"t": "single", "tag": "信息社会", "q": "关于信息社会，下列说法错误的是（　）", "o": ["移动互联网、云计算、大数据等技术在交通、金融、商务等领域广泛应用", "信息社会以科技创新发展为主，可以忽略不同地区之间的数字鸿沟", "信息技术发展对国家治理、企业竞争、社会互动带来新的挑战", "“互联网+”已成为政治、经济、社会生活中的新兴力量"], "a": 1, "tip": "信息社会仍需关注并缩小数字鸿沟，保障公平获取信息的机会。", "id": "q79"}, {"t": "single", "tag": "信息社会", "q": "以下属于信息技术应用的是（　）①用打车 App 乘车并在线支付 ②通过人脸或指纹识别完成考勤 ③使用腾讯会议召开在线会议 ④制定电子合同并用电子邮件发给客户 ⑤午休时阅读纸质业务书籍", "o": ["①②③④", "②③④⑤", "①②③⑤", "①②④⑤"], "a": 0, "tip": "阅读纸质书籍不使用信息技术手段。", "id": "q80"}, {"t": "single", "tag": "信息社会", "q": "下列有关信息技术的说法，错误的是（　）", "o": ["信息技术是伴随着计算机和互联网技术的发展才诞生的", "信息技术是获取、表示、传输、存储和加工信息的各种技术的总和", "信息技术包含微电子技术、通信技术、计算机技术和传感技术等", "物联网、人工智能、云计算都是当前信息技术发展的热点"], "a": 0, "tip": "信息技术自古有之（如结绳、烽火、印刷），计算机只是其现代形态。", "id": "q81"}, {"t": "single", "tag": "信息社会", "q": "关于未来产业，下列说法正确的是（　）", "o": ["已经形成大规模市场", "多处于孕育萌发或产业化初期", "不需要基础研究支撑", "与传统产业完全无关"], "a": 1, "tip": "未来产业由前沿技术驱动，多数处于产业化初期，具有前瞻性、颠覆性与不确定性。", "id": "q82"}, {"t": "single", "tag": "信息社会", "q": "下列不属于工信部等提出的未来产业六大方向的是（　）", "o": ["未来制造", "未来信息", "未来能源", "传统零售"], "a": 3, "tip": "六大方向为未来制造、未来信息、未来材料、未来能源、未来空间、未来健康。", "id": "q83"}, {"t": "judge", "tag": "信息社会", "q": "政务服务实现“一网通办”，体现了信息社会具有在线政府的特征。", "o": ["正确", "错误"], "a": 0, "tip": "在线政府通过信息技术打破部门界限，为公众提供便捷的一站式服务。", "id": "q84"}, {"t": "single", "tag": "数据与编码", "q": "下列存储容量单位换算正确的是（　）", "o": ["1KB=1000B", "1KB=1024B", "1MB=1024B", "1GB=1000MB"], "a": 1, "tip": "计算机中按 2 的幂换算：1KB=1024B，1MB=1024KB，1GB=1024MB。", "id": "q85"}, {"t": "single", "tag": "数据与编码", "q": "一个 2GB 的 U 盘，理论上最多能存放多少张 4MB 的照片（　）", "o": ["256 张", "512 张", "1024 张", "2048 张"], "a": 1, "tip": "2GB＝2048MB，2048÷4＝512 张。", "id": "q86"}, {"t": "single", "tag": "数据与编码", "q": "一幅分辨率 1024×768、24 位真彩色的位图，未压缩时数据量约为（　）", "o": ["约 0.75MB", "约 2.25MB", "约 6MB", "约 18MB"], "a": 1, "tip": "1024×768×24÷8＝2359296 字节，约 2.25MB。", "id": "q87"}, {"t": "single", "tag": "数据与编码", "q": "视频参数“25fps”表示（　）", "o": ["每秒播放 25 帧画面", "视频时长 25 秒", "分辨率为 25 像素", "文件大小 25MB"], "a": 0, "tip": "fps 是帧率，即每秒钟显示的画面帧数，帧率越高画面越流畅。", "id": "q88"}, {"t": "single", "tag": "数据与编码", "q": "二进制数 1011 转换为十进制数是（　）", "o": ["9", "11", "13", "15"], "a": 1, "tip": "1×8+0×4+1×2+1×1＝11。", "id": "q89"}, {"t": "single", "tag": "数据与编码", "q": "十进制数 13 转换为二进制数是（　）", "o": ["1011", "1101", "1110", "1001"], "a": 1, "tip": "除 2 取余逆序排列：13→1101。", "id": "q90"}, {"t": "single", "tag": "数据与编码", "q": "十六进制数 F 对应的十进制数和二进制数分别是（　）", "o": ["15 和 1111", "16 和 10000", "15 和 1110", "10 和 1010"], "a": 0, "tip": "十六进制 F 表示 15，即二进制 1111。", "id": "q91"}, {"t": "single", "tag": "数据与编码", "q": "在 ASCII 码中，小写字母 a 与大写字母 A 的编码值相差（　）", "o": ["26", "32", "48", "64"], "a": 1, "tip": "大写 A 为 65，小写 a 为 97，相差 32。", "id": "q92"}, {"t": "single", "tag": "数据与编码", "q": "扫描二维码获取网址，主要应用的技术是（　）", "o": ["语音识别", "图像识别（条码识别）", "指纹识别", "虚拟现实"], "a": 1, "tip": "通过摄像头拍摄条码图像并解码，属于图像识别类技术。", "id": "q93"}, {"t": "single", "tag": "数据与编码", "q": "下列属于无损压缩文件格式的是（　）", "o": ["ZIP", "JPG", "MP3", "MP4"], "a": 0, "tip": "ZIP 压缩后可完整还原，属于无损压缩；JPG、MP3、MP4 一般为有损压缩。", "id": "q94"}, {"t": "single", "tag": "数据与编码", "q": "把图片放大很多倍后仍然清晰不失真的图像类型是（　）", "o": ["位图", "矢量图", "照片", "扫描图"], "a": 1, "tip": "矢量图用数学描述图形，缩放不产生锯齿；位图由像素点构成，放大会变模糊。", "id": "q95"}, {"t": "judge", "tag": "数据与编码", "q": "在其他条件相同的情况下，采样频率越高，数字音频的音质越好，文件也越大。", "o": ["正确", "错误"], "a": 0, "tip": "采样频率越高，单位时间内采集的样本越多，还原越真实，数据量也越大。", "id": "q96"}, {"t": "single", "tag": "数据与信息", "q": "数据、信息、知识、智慧中，经过加工并对决策有直接指导意义的是（　）", "o": ["数据", "信息", "知识", "智慧"], "a": 3, "tip": "DIKW 模型中，智慧是在知识基础上形成的判断与决策能力，层次最高。", "id": "q97"}, {"t": "single", "tag": "数据与信息", "q": "大数据的“4V”特征不包括（　）", "o": ["数据规模大", "数据类型多样", "处理速度快", "存储介质小"], "a": 3, "tip": "4V 指 Volume（巨量）、Variety（多样）、Velocity（迅变）、Value（价值）。", "id": "q98"}, {"t": "single", "tag": "数据与信息", "q": "下列属于半结构化数据的是（　）", "o": ["学生成绩数据库表", "网页内容和 XML 文件", "监控视频", "录音文件"], "a": 1, "tip": "数据库表是结构化数据，图片、音视频是非结构化数据，网页、XML 属于半结构化。", "id": "q99"}, {"t": "single", "tag": "数据与信息", "q": "下列不属于常见数据采集方式的是（　）", "o": ["传感器自动采集", "网络爬虫抓取", "问卷调查填写", "用打印机打印报表"], "a": 3, "tip": "打印报表是数据输出，不是采集方式。", "id": "q100"}, {"t": "single", "tag": "数据与信息", "q": "把采集到的重复、缺失、错误数据整理为可用数据，这一步称为（　）", "o": ["数据采集", "数据清洗", "数据可视化", "数据发布"], "a": 1, "tip": "数据清洗（预处理）处理缺失值、异常值、重复值，是分析的前提。", "id": "q101"}, {"t": "single", "tag": "算法与程序", "q": "下列不属于算法基本特征的是（　）", "o": ["有穷性", "确定性", "可行性", "模糊性"], "a": 3, "tip": "算法必须步骤有限、每一步含义明确且能实现，不能模糊不确定。", "id": "q102"}, {"t": "single", "tag": "算法与程序", "q": "在流程图中，表示判断（条件）的图形是（　）", "o": ["矩形", "菱形", "平行四边形", "圆角矩形"], "a": 1, "tip": "菱形表示判断，矩形表示处理，平行四边形表示输入输出，圆角矩形表示起止。", "id": "q103"}, {"t": "single", "tag": "算法与程序", "q": "在 Python 中，type(3.14) 的结果是（　）", "o": ["int", "float", "str", "bool"], "a": 1, "tip": "带小数点的数是浮点型 float。", "id": "q104"}, {"t": "single", "tag": "算法与程序", "q": "在 Python 中，len(\"信息技术\") 的值是（　）", "o": ["2", "4", "8", "报错"], "a": 1, "tip": "len 返回字符串中字符的个数，四个汉字为 4。", "id": "q105"}, {"t": "single", "tag": "算法与程序", "q": "在 Python 中，\"abc\"[1] 的结果是（　）", "o": ["a", "b", "c", "bc"], "a": 1, "tip": "字符串下标从 0 开始，[1] 取第二个字符 b。", "id": "q106"}, {"t": "single", "tag": "算法与程序", "q": "执行语句 a=[1,2,3]；a.append(4)，则 a 的值是（　）", "o": ["[4,1,2,3]", "[1,2,3,4]", "[1,2,4,3]", "报错"], "a": 1, "tip": "append 在列表末尾追加元素。", "id": "q107"}, {"t": "single", "tag": "算法与程序", "q": "执行 for i in range(3): 语句，循环体将被执行（　）", "o": ["2 次", "3 次", "4 次", "无限次"], "a": 1, "tip": "range(3) 产生 0、1、2 三个值，循环执行 3 次。", "id": "q108"}, {"t": "single", "tag": "算法与程序", "q": "在 Python 中，3!=2 的运算结果是（　）", "o": ["True", "False", "3", "2"], "a": 0, "tip": "!= 表示不等于，3 确实不等于 2，结果为真 True。", "id": "q109"}, {"t": "single", "tag": "算法与程序", "q": "判断年份 year 是否为闰年，正确的条件是（　）", "o": ["year % 4 == 0", "year % 4 == 0 or year % 400 == 0", "(year % 4 == 0 and year % 100 != 0) or year % 400 == 0", "year % 100 == 0"], "a": 2, "tip": "能被 4 整除且不能被 100 整除，或能被 400 整除，才是闰年。", "id": "q110"}, {"t": "single", "tag": "算法与程序", "q": "要累加 1 到 100 之间的所有偶数，循环中最合适的判断条件是（　）", "o": ["i % 2 == 0", "i % 2 == 1", "i % 3 == 0", "i > 50"], "a": 0, "tip": "i 除以 2 余 0 即为偶数。", "id": "q111"}, {"t": "single", "tag": "算法与程序", "q": "二分查找能够使用的前提是数据（　）", "o": ["已经有序", "必须无序", "全是偶数", "长度固定"], "a": 0, "tip": "二分查找每次与中间元素比较并缩小一半范围，要求数据有序。", "id": "q112"}, {"t": "single", "tag": "算法与程序", "q": "在 Python 中，int(\"12\")+3 的结果是（　）", "o": ["\"123\"", "15", "1212", "报错"], "a": 1, "tip": "int 把字符串转成整数 12，再加 3 得 15。", "id": "q113"}, {"t": "single", "tag": "算法与程序", "q": "在 Python 中表示注释的符号是（　）", "o": ["//", "#", "--", "/*"], "a": 1, "tip": "Python 用 # 表示单行注释，注释内容不参与执行。", "id": "q114"}, {"t": "single", "tag": "算法与程序", "q": "下列变量名在 Python 中合法的是（　）", "o": ["2sum", "sum2", "sum-2", "sum 2"], "a": 1, "tip": "变量名可以由字母、数字、下划线组成，但不能以数字开头，也不能含空格和减号。", "id": "q115"}, {"t": "judge", "tag": "算法与程序", "q": "在 Python 中执行 \"12\"+3，程序会报类型错误。", "o": ["正确", "错误"], "a": 0, "tip": "字符串与整数不能直接相加，需要先用 int() 转换。", "id": "q116"}, {"t": "judge", "tag": "算法与程序", "q": "while 循环在条件成立时会反复执行循环体，直到条件不成立才结束。", "o": ["正确", "错误"], "a": 0, "tip": "while 属于当型循环，条件为真则持续执行，需注意避免死循环。", "id": "q117"}, {"t": "single", "tag": "人工智能与物联网", "q": "机器学习能够识别图片中的猫和狗，主要依赖（　）", "o": ["随机猜测", "大量样本数据的训练", "人工逐条编写判断规则", "提高显示器分辨率"], "a": 1, "tip": "机器学习通过大量标注数据训练模型，自动提取特征规律。", "id": "q118"}, {"t": "single", "tag": "人工智能与物联网", "q": "智能音箱听懂并回应“打开台灯”这句话，主要涉及（　）", "o": ["语音识别与自然语言处理", "图像识别", "虚拟现实", "三维建模"], "a": 0, "tip": "先把语音转成文字（语音识别），再理解语义并执行（自然语言处理）。", "id": "q119"}, {"t": "single", "tag": "人工智能与物联网", "q": "物联网体系结构通常分为（　）", "o": ["感知层、网络层、应用层", "硬件层、软件层", "输入层、输出层", "物理层、逻辑层"], "a": 0, "tip": "感知层负责采集，网络层负责传输，应用层负责处理与呈现业务。", "id": "q120"}, {"t": "single", "tag": "人工智能与物联网", "q": "智能温室中用于检测空气湿度的器件是（　）", "o": ["湿度传感器", "扬声器", "显示器", "继电器"], "a": 0, "tip": "传感器把物理量转换为电信号，是实现自动感知的基础器件。", "id": "q121"}, {"t": "single", "tag": "人工智能与物联网", "q": "与条形码相比，RFID 电子标签的主要优势是（　）", "o": ["成本更低", "可非接触、远距离、批量读写", "必须贴在物体表面才能识别", "只能识别数字"], "a": 1, "tip": "RFID 依靠射频信号识别，无需对准扫描，可同时读取多个标签，且能重复读写。", "id": "q122"}, {"t": "single", "tag": "人工智能与物联网", "q": "智慧农业中根据土壤湿度自动开启灌溉，这属于（　）", "o": ["物联网技术应用", "虚拟现实应用", "多媒体编辑", "数据库备份"], "a": 0, "tip": "传感器采集数据并联网控制设备执行，是典型的物联网应用。", "id": "q123"}, {"t": "single", "tag": "人工智能与物联网", "q": "下列属于机器视觉典型应用的是（　）", "o": ["产品外观缺陷检测", "文字排版", "磁盘整理", "网页浏览"], "a": 0, "tip": "机器视觉用摄像头与算法检测、识别目标，广泛用于质检、识别等场景。", "id": "q124"}, {"t": "single", "tag": "信息系统", "q": "冯·诺依曼计算机的五大部件是（　）", "o": ["运算器、控制器、存储器、输入设备、输出设备", "CPU、内存、硬盘、显示器、键盘", "主机、显示器、鼠标、键盘、音箱", "硬件、软件、数据、网络、用户"], "a": 0, "tip": "这是经典的冯·诺依曼体系结构划分，CPU 由运算器和控制器组成。", "id": "q125"}, {"t": "single", "tag": "信息系统", "q": "下列全部属于系统软件的一组是（　）", "o": ["操作系统、语言处理程序、数据库管理系统", "Word、Excel、WPS", "QQ、微信、浏览器", "杀毒软件、压缩软件"], "a": 0, "tip": "系统软件负责管理硬件与支撑运行环境，Word、QQ 等属于应用软件。", "id": "q126"}, {"t": "single", "tag": "信息系统", "q": "关系型数据库中，数据以（　）形式组织", "o": ["二维表", "树形结构", "文本段落", "视频文件"], "a": 0, "tip": "关系型数据库以行和列构成的二维表存储数据，用 SQL 语句操作。", "id": "q127"}, {"t": "single", "tag": "信息系统", "q": "信息系统开发的一般流程是（　）", "o": ["需求分析→系统设计→编码实现→测试→运行维护", "编码→设计→测试→需求分析", "测试→编码→设计→维护", "设计→需求分析→维护→编码"], "a": 0, "tip": "先明确需求，再设计、编码、测试，最后投入使用并持续维护。", "id": "q128"}, {"t": "single", "tag": "信息系统", "q": "下列不属于信息系统安全防护措施的是（　）", "o": ["身份认证", "访问控制", "数据加密与备份", "把密码写在便签上贴在屏幕"], "a": 3, "tip": "密码外泄会直接导致账号被盗，属于不安全行为。", "id": "q129"}, {"t": "judge", "tag": "信息系统", "q": "信息系统的使用只会带来便利，不会产生隐私泄露、信息沉迷等问题。", "o": ["正确", "错误"], "a": 1, "tip": "信息系统在提高效率的同时，也可能带来隐私、沉迷、信息茧房等新问题。", "id": "q130"}, {"t": "judge", "tag": "信息系统", "q": "CPU 由运算器和控制器组成，是计算机的核心部件。", "o": ["正确", "错误"], "a": 0, "tip": "运算器负责运算，控制器负责指令控制，两者集成在 CPU 中。", "id": "q131"}, {"t": "single", "tag": "网络与安全", "q": "按覆盖范围划分，学校机房内部的计算机网络属于（　）", "o": ["局域网", "城域网", "广域网", "互联网"], "a": 0, "tip": "覆盖范围小、局限于一个单位或建筑群的网络属于局域网（LAN）。", "id": "q132"}, {"t": "single", "tag": "网络与安全", "q": "与双绞线相比，光纤作为传输介质的主要优点是（　）", "o": ["价格更便宜", "抗干扰能力强、传输带宽大", "施工更容易", "不需要接口"], "a": 1, "tip": "光纤传输光信号，不受电磁干扰，适合远距离大容量传输。", "id": "q133"}, {"t": "single", "tag": "网络与安全", "q": "把域名转换为 IP 地址的服务是（　）", "o": ["DNS", "DHCP", "FTP", "SMTP"], "a": 0, "tip": "DNS 是域名解析系统；DHCP 分配 IP，FTP 传文件，SMTP 发邮件。", "id": "q134"}, {"t": "single", "tag": "网络与安全", "q": "浏览网页时使用的应用层协议是（　）", "o": ["HTTP/HTTPS", "SMTP", "FTP", "DNS"], "a": 0, "tip": "HTTP 用于传输网页，HTTPS 是加密版本。", "id": "q135"}, {"t": "single", "tag": "网络与安全", "q": "某宽带标称 100Mbps，理论上最大下载速度约为（　）", "o": ["100MB/s", "12.5MB/s", "10MB/s", "1MB/s"], "a": 1, "tip": "Mbps 是比特每秒，除以 8 换成字节：100÷8＝12.5MB/s。", "id": "q136"}, {"t": "single", "tag": "网络与安全", "q": "局域网中用于连接多台计算机、实现数据转发的设备是（　）", "o": ["交换机", "显示器", "打印机", "扫描仪"], "a": 0, "tip": "交换机负责局域网内部的数据帧转发，路由器负责不同网络间的互联。", "id": "q137"}, {"t": "single", "tag": "网络与安全", "q": "发送电子邮件时通常使用的协议是（　）", "o": ["SMTP", "HTTP", "DNS", "IP"], "a": 0, "tip": "SMTP 用于发送邮件，接收邮件常用 POP3 或 IMAP。", "id": "q138"}, {"t": "single", "tag": "网络与安全", "q": "对称加密与非对称加密的主要区别是（　）", "o": ["对称加密加解密使用同一密钥，非对称加密使用公钥和私钥", "对称加密不需要密钥", "非对称加密速度更快", "两者完全相同"], "a": 0, "tip": "对称加密效率高但密钥分发难；非对称加密用公钥加密、私钥解密，安全性更高。", "id": "q139"}, {"t": "single", "tag": "网络与安全", "q": "下列做法有利于保护个人信息安全的是（　）", "o": ["在陌生网站随意填写身份证号", "把密码设置为生日", "定期修改密码并开启双重认证", "把验证码告诉来电的陌生人"], "a": 2, "tip": "复杂密码加二次验证能显著提高账号安全性；验证码绝不能告知他人。", "id": "q140"}, {"t": "judge", "tag": "网络与安全", "q": "只要安装了杀毒软件，就可以随意下载安装任何来源的软件。", "o": ["正确", "错误"], "a": 1, "tip": "杀毒软件不能保证百分之百拦截，仍应避免安装来源不明的软件。", "id": "q141"}, {"t": "judge", "tag": "网络与安全", "q": "未经他人同意，把同学的身份证照片发到班级群里，可能侵犯他人隐私权。", "o": ["正确", "错误"], "a": 0, "tip": "身份证号、照片属于敏感个人信息，传播可能构成侵权甚至违法。", "id": "q142"}, {"t": "single", "tag": "数据分析", "q": "比较本班各学科的平均分高低，最合适的图表是（　）", "o": ["饼图", "柱形图", "折线图", "雷达图"], "a": 1, "tip": "柱形图适合比较不同类别之间数量的大小。", "id": "q143"}, {"t": "single", "tag": "数据分析", "q": "在 Excel 中，求一组数据平均值的函数是（　）", "o": ["SUM", "AVERAGE", "MAX", "COUNT"], "a": 1, "tip": "SUM 求和，AVERAGE 求平均，MAX 求最大值，COUNT 统计个数。", "id": "q144"}, {"t": "single", "tag": "数据分析", "q": "数据分析报告一般不包括（　）", "o": ["前言（背景与目的）", "正文（数据与分析过程）", "结论与建议", "源代码的全部注释"], "a": 3, "tip": "报告结构为标题、前言、正文、结论与建议、附录，源码注释不属于报告内容。", "id": "q145"}, {"t": "single", "tag": "数据分析", "q": "要展示某班男女生人数占全班的比例，最适合使用（　）", "o": ["饼图", "折线图", "散点图", "箱线图"], "a": 0, "tip": "饼图直观呈现各部分占整体的比例关系。", "id": "q146"}, {"t": "single", "tag": "数据分析", "q": "常用的数据可视化工具不包括（　）", "o": ["Excel", "Python 的 matplotlib", "Tableau", "记事本"], "a": 3, "tip": "记事本是纯文本编辑工具，不具备图表绘制能力。", "id": "q147"}, {"t": "single", "tag": "数据分析", "q": "一组数据为 2、4、4、6、9，其中位数和众数分别是（　）", "o": ["4 和 4", "5 和 4", "4 和 5", "6 和 4"], "a": 0, "tip": "排序后中间位置是 4（中位数），出现次数最多的是 4（众数）。", "id": "q148"}, {"t": "judge", "tag": "数据分析", "q": "数据可视化只是让图表变好看，对发现数据规律没有帮助。", "o": ["正确", "错误"], "a": 1, "tip": "可视化能把趋势、异常、结构直观呈现，是发现规律和辅助决策的重要手段。", "id": "q149"}, {"t": "single", "tag": "信息社会", "q": "信息社会中以信息产业为支柱产业，这体现的是（　）", "o": ["信息经济", "网络社会", "在线政府", "数字生活"], "a": 0, "tip": "信息经济指信息产业成为国民经济的重要支柱。", "id": "q150"}, {"t": "single", "tag": "信息社会", "q": "不同地区、不同群体在获取和使用信息技术能力上的差距称为（　）", "o": ["数字鸿沟", "信息冗余", "数据孤岛", "网络延迟"], "a": 0, "tip": "数字鸿沟指因经济、教育、地域等原因造成的数字技术使用差距。", "id": "q151"}, {"t": "single", "tag": "信息社会", "q": "电子政务、网上办事大厅主要体现信息社会的（　）特征", "o": ["在线政府", "信息经济", "数字生活", "网络社会"], "a": 0, "tip": "政府借助信息技术为公众提供在线服务，属于在线政府。", "id": "q152"}, {"t": "single", "tag": "信息社会", "q": "关于使用开源软件，下列说法正确的是（　）", "o": ["开源软件完全没有版权，可以随意修改发布", "开源软件仍受许可协议约束，使用时须遵守协议", "开源软件一定比商业软件差", "开源软件禁止用于商业项目"], "a": 1, "tip": "开源不等于无版权，须遵守其许可证规定的署名、开源等义务。", "id": "q153"}, {"t": "single", "tag": "信息社会", "q": "下列行为符合信息社会责任要求的是（　）", "o": ["未经核实就转发“某地发生重大事故”的消息", "利用技术手段破解他人账号", "发现系统漏洞后及时向厂商报告", "下载盗版软件并分发给同学"], "a": 2, "tip": "发现漏洞负责任地披露，是维护网络安全的正向行为。", "id": "q154"}, {"t": "judge", "tag": "信息社会", "q": "信息技术的发展有助于缩小数字鸿沟，但也可能因使用能力差异而扩大差距。", "o": ["正确", "错误"], "a": 0, "tip": "技术本身是中性的，关键在于普及程度与使用能力的差异。", "id": "q155"}];
+
+
+/* ================= 存储 ================= */
+const K_BANK='it_bank_v5', K_WRONG='it_wrong_v5', K_STATS='it_stats_v5';
+
+function esc(s){
+  return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;')
+    .replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+function normalize(q, id){
+  const t = (q.t === 'judge') ? 'judge' : 'single';
+  let o = Array.isArray(q.o) ? q.o.slice(0,4).map(x=>String(x==null?'':x)) : [];
+  if(t==='judge'){ o = ['正确','错误']; }
+  else { while(o.length<4) o.push(''); }
+  let a = Number(q.a); if(!(a>=0 && a<o.length)) a = 0;
+  return {id:id, t:t, tag:String(q.tag||'未分类'), q:String(q.q||''), o:o, a:a, tip:String(q.tip||'')};
+}
+
+let BANK = (function(){
+  let b=null;
+  try{ b=JSON.parse(localStorage.getItem(K_BANK)||'null'); }catch(e){}
+  if(!Array.isArray(b) || !b.length){
+    return DEFAULT_BANK.map((q,i)=>normalize(q,'d'+(i+1)));
+  }
+  return b.map((q,i)=>normalize(q, q.id || ('u'+i)));
+})();
+
+function saveBank(){
+  try{ localStorage.setItem(K_BANK, JSON.stringify(BANK)); }
+  catch(e){ alert('保存失败：浏览器存储空间不足'); }
+}
+let wrongSet = new Set(JSON.parse(localStorage.getItem(K_WRONG)||'[]'));
+let stats = JSON.parse(localStorage.getItem(K_STATS)||'{"done":0,"right":0}');
+function saveWrong(){ localStorage.setItem(K_WRONG, JSON.stringify([...wrongSet])); }
+function saveStats(){ localStorage.setItem(K_STATS, JSON.stringify(stats)); }
+
+/* ================= 状态 ================= */
+let S = {view:'home', tag:'全部', count:10, queue:[], idx:0, picked:-1, locked:false, right:0, wrongList:[]};
+
+const app=document.getElementById('app'), navTitle=document.getElementById('navTitle'), backBtn=document.getElementById('backBtn');
+
+function goHome(){ S.view='home'; render(); }
+function render(){
+  backBtn.style.visibility = (S.view==='home') ? 'hidden' : 'visible';
+  if(S.view==='home'){ navTitle.textContent='信息技术会考刷题 · 学生端'; app.innerHTML=viewHome(); }
+  else if(S.view==='quiz'){ navTitle.textContent='答题中'; app.innerHTML=viewQuiz(); }
+  else if(S.view==='result'){ navTitle.textContent='本次成绩'; app.innerHTML=viewResult(); }
+  else if(S.view==='ex'){ navTitle.textContent='综合题与操作题'; app.innerHTML=viewEx(); }
+  else if(S.view==='wrong'){ navTitle.textContent='我的错题本'; app.innerHTML=viewWrong(); }
+  window.scrollTo(0,0);
+}
+
+function tags(){ const s=new Set(BANK.map(q=>q.tag)); return ['全部'].concat([...s]); }
+function accuracy(){ return stats.done ? Math.round(stats.right/stats.done*100)+'%' : '0%'; }
+
+/* ================= 首页 ================= */
+function viewHome(){
+  const tagChips = tags().map(t=>`<button class="chip ${S.tag===t?'on':''}" onclick="pickTag('${esc(t)}')">${esc(t)}</button>`).join('');
+  const cnt = [10,20,'全部'].map(c=>`<button class="chip ${S.count===c?'on':''}" onclick="pickCount('${c}')">${c==='全部'?'全部题目':c+' 题'}</button>`).join('');
+  return `
+  <div class="card">
+    <div class="row3">
+      <div class="stat"><b>${stats.done}</b><span>累计练题</span></div>
+      <div class="stat"><b>${accuracy()}</b><span>正确率</span></div>
+      <div class="stat"><b>${wrongSet.size}</b><span>错题数</span></div>
+    </div>
+  </div>
+  <div class="card">
+    <h2 class="sec">选择知识点</h2>
+    <div class="chips">${tagChips}</div>
+  </div>
+  <div class="card">
+    <h2 class="sec">本次题量</h2>
+    <div class="chips">${cnt}</div>
+    <button class="btn" onclick="startQuiz('normal')">开始练习</button>
+    <button class="btn ghost" onclick="startQuiz('wrong')">只练错题（${wrongSet.size} 题）</button>
+  </div>
+  <div class="card">
+    <button class="btn ghost" style="margin-top:0" onclick="openWrong()">我的错题本（${wrongSet.size} 题）</button>
+    <button class="btn ghost" onclick="openEx()">综合题 · 操作题练习</button>
+    <button class="btn gray" onclick="resetStats()">清空我的记录</button>
+  </div>
+  <div class="foot">题库 ${BANK.length} 题 · 河南省合格考范围（必修1 + 必修2）<br>练习记录只保存在本机浏览器</div>`;
+}
+
+/* ================= 答题 ================= */
+function viewQuiz(){
+  const q = BANK[S.queue[S.idx]];
+  const pct = Math.round(S.idx / S.queue.length * 100);
+  const opts = q.o.map((txt,i)=>{
+    let cls='opt';
+    if(S.locked){ cls+=' lock'; if(i===q.a) cls+=' right'; else if(i===S.picked) cls+=' wrong'; }
+    else if(i===S.picked) cls+=' on';
+    return `<div class="${cls}" onclick="choose(${i})"><div class="idx">${['A','B','C','D'][i]}</div><div class="txt">${esc(txt)}</div></div>`;
+  }).join('');
+  const tipBox = S.locked ? `<div class="tip"><b>${S.picked===q.a?'答对了 👍':'答错了'}　正确答案：${['A','B','C','D'][q.a]}</b><br>${esc(q.tip||'（暂无解析）')}</div>` : '';
+  const nextLabel = (S.idx===S.queue.length-1) ? '查看成绩' : '下一题';
+  return `
+  <div class="bar"><i style="width:${pct}%"></i></div>
+  <div class="meta"><span>第 ${S.idx+1} / ${S.queue.length} 题</span>
+    <span class="tag">${esc(q.tag)} · ${q.t==='judge'?'判断题':'单选题'}</span></div>
+  <div class="card">
+    <div class="qtext">${esc(q.q)}</div>
+    ${opts}${tipBox}
+    ${S.locked?`<button class="btn" onclick="nextQ()">${nextLabel}</button>`:''}
+  </div>`;
+}
+
+/* ================= 结果 ================= */
+function viewResult(){
+  const total=S.queue.length, rate=Math.round(S.right/total*100);
+  const level = rate>=90?'非常熟练，可以冲满分了':rate>=75?'掌握不错，把错题再过一遍':rate>=60?'基础还行，重点补薄弱知识点':'别急，先回看解析再练一组';
+  const list = S.wrongList.length
+    ? `<div class="wlist">${S.wrongList.map(i=>{const q=BANK[i];
+        return `<div class="item"><div class="qq">${esc(q.q)}</div>
+        <div class="aa">正确答案：<em>${['A','B','C','D'][q.a]}. ${esc(q.o[q.a])}</em><br>${esc(q.tip||'')}</div></div>`;}).join('')}</div>`
+    : `<div class="empty">全对，没有错题 🎉</div>`;
+  return `
+  <div class="card res"><div class="big">${rate}<span style="font-size:20px">分</span></div>
+    <div class="sub">答对 ${S.right} / ${total} 题 · ${level}</div></div>
+  <div class="card"><h2 class="sec">错题回顾</h2>${list}</div>
+  <button class="btn" onclick="startQuiz('normal')">再练一组</button>
+  <button class="btn ghost" onclick="goHome()">回到首页</button>`;
+}
+
+/* ================= 错题本 ================= */
+function viewWrong(){
+  const items = BANK.filter(q=>wrongSet.has(q.id));
+  if(!items.length) return `<div class="card"><div class="empty">错题本还是空的，先去练几题吧</div></div>
+    <button class="btn" onclick="startQuiz('normal')">开始练习</button>`;
+  const html = items.map(q=>`<div class="item"><div class="qq">${esc(q.q)}</div>
+    <div class="aa">正确答案：<em>${['A','B','C','D'][q.a]}. ${esc(q.o[q.a])}</em><br>${esc(q.tip||'')}</div></div>`).join('');
+  return `<div class="card"><div class="wlist">${html}</div></div>
+  <button class="btn" onclick="startQuiz('wrong')">专练这些错题</button>
+  <button class="btn gray" onclick="clearWrong()">清空错题本</button>`;
+}
+
+/* ================= 交互 ================= */
+function pickTag(t){ S.tag=t; render(); }
+function pickCount(c){ S.count=c; render(); }
+function shuffle(a){ a=a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); const tmp=a[i]; a[i]=a[j]; a[j]=tmp; } return a; }
+
+function startQuiz(mode){
+  let pool;
+  if(mode==='wrong'){
+    pool = BANK.map((q,i)=>i).filter(i=>wrongSet.has(BANK[i].id));
+    if(!pool.length){ alert('错题本还是空的，先做几道题吧'); return; }
+  } else {
+    pool = BANK.map((q,i)=>i).filter(i => S.tag==='全部' || BANK[i].tag===S.tag);
+  }
+  if(!pool.length){ alert('这个知识点下还没有题目'); return; }
+  pool = shuffle(pool);
+  if(S.count!=='全部' && pool.length>Number(S.count)) pool = pool.slice(0, Number(S.count));
+  S.queue=pool; S.idx=0; S.picked=-1; S.locked=false; S.right=0; S.wrongList=[];
+  S.view='quiz'; render();
+}
+
+function choose(i){
+  if(S.locked) return;
+  const qi = S.queue[S.idx], q = BANK[qi];
+  S.picked=i; S.locked=true;
+  stats.done++;
+  if(i===q.a){
+    stats.right++; S.right++;
+    if(wrongSet.has(q.id)){ wrongSet.delete(q.id); saveWrong(); }
+  } else {
+    wrongSet.add(q.id); saveWrong(); S.wrongList.push(qi);
+  }
+  saveStats(); render();
+}
+function nextQ(){
+  if(S.idx < S.queue.length-1){ S.idx++; S.picked=-1; S.locked=false; render(); }
+  else { S.view='result'; render(); }
+}
+function openWrong(){ S.view='wrong'; render(); }
+function openEx(){ S.view='ex'; render(); }
+function clearWrong(){ if(!confirm('确定清空错题本吗？')) return; wrongSet.clear(); saveWrong(); render(); }
+function resetStats(){
+  if(!confirm('会清空累计练题数和错题本，确定吗？')) return;
+  wrongSet.clear(); saveWrong(); stats={done:0,right:0}; saveStats(); render();
+}
+
+/* ================= 综合题与操作题 ================= */
+const EX = [
+  {type:'综合分析', score:10, title:'智慧校园一卡通',
+   mat:'学校把食堂消费、门禁、图书借阅、考勤整合为一张校园卡，刷卡数据实时上传到后台服务器，家长可以通过手机查看学生的在校消费与出入记录。',
+   subs:[
+     {q:'(1) 该系统采集刷卡数据主要依靠什么设备？它属于物联网体系结构的哪一层？（3 分）',
+      a:'依靠射频识别（RFID）读卡器、刷卡终端与门禁闸机上的读卡器采集；属于感知层。'},
+     {q:'(2) 结合信息系统的组成，说明该系统至少包含哪几个部分。（4 分）',
+      a:'硬件（服务器、刷卡机、闸机、网络设备）；软件（一卡通管理平台）；数据（消费与出入记录）；通信网络（校园网）；用户与规程（师生、管理员及管理制度）。'},
+     {q:'(3) 家长可随时查看消费与出入记录，可能带来什么风险？请提出一条防护建议。（3 分）',
+      a:'风险：个人行踪与消费习惯等隐私可能泄露、被滥用。建议：严格身份认证与权限分级、数据传输与存储加密、按最小必要原则授权、记录并审计数据访问行为。'}
+   ]},
+  {type:'综合分析', score:10, title:'校园 AI 体育打卡',
+   mat:'学生跑步时佩戴智能手环，手环采集心率、步数、位置数据，通过蓝牙上传到手机 App，再同步到学校平台；平台用算法判断是否达到锻炼标准，并生成个人运动报告。',
+   subs:[
+     {q:'(1) 手环采集心率、步数主要用到了什么技术？（3 分）',
+      a:'传感技术（心率、加速度等传感器）＋短距离无线通信技术（蓝牙）。'},
+     {q:'(2) 按大数据处理的环节，说明这些数据依次经历了哪些过程。（4 分）',
+      a:'获取（传感器采集）→ 存储（上传平台存储）→ 挖掘分析（算法判断是否达标、生成报告）→ 应用与服务（报告反馈给学生和老师）。'},
+     {q:'(3) 平台长期保存学生位置数据，你认为是否合理？说明理由。（3 分）',
+      a:'需要谨慎。位置属于敏感个人信息，应遵循最小必要原则：明确告知用途、取得同意、限定保存期限、加密存储；非必要不长期保存，避免被滥用。'}
+   ]},
+  {type:'综合分析', score:10, title:'班级成绩数据分析',
+   mat:'某班 50 名学生的一次信息技术测试成绩已录入电子表格，老师准备做一次成绩分析并撰写分析报告。',
+   subs:[
+     {q:'(1) 要展示各分数段人数占全班的比例，应选择哪种图表？说明理由。（3 分）',
+      a:'饼图。它能直观表示各部分占整体的比例关系；若要比较各分数段人数的多少，也可用柱形图。'},
+     {q:'(2) 检查数据时发现有 3 条成绩为空白、2 条为 999 分，应先进行什么处理？（3 分）',
+      a:'先做数据清洗（预处理）：补全或剔除缺失值，修正明显异常值（999 分不合理），统一数据格式，保证数据可用于分析。'},
+     {q:'(3) 请结合分析结果，写出一条能落到教学改进上的具体建议。（4 分）',
+      a:'示例：某知识点正确率低于 60%，建议下节课安排 10 分钟针对性讲评，并配套 3 道同类变式练习，课后用错题本跟踪复测。建议要具体、可执行、可检验。'}
+   ]},
+  {type:'综合分析', score:10, title:'机房网络改造',
+   mat:'学校机房有 60 台计算机需要接入校园网，教师机要能统一管理学生机，同时需要限制学生访问网络游戏网站。',
+   subs:[
+     {q:'(1) 60 台计算机接入局域网，应使用什么网络设备？为什么？（3 分）',
+      a:'交换机。它提供多个端口、转发效率高、可划分 VLAN 隔离广播域并便于集中管理；路由器主要用于不同网络之间的互联。'},
+     {q:'(2) 若给机房划分独立网段，请写出一种可用的 IP 规划（网络地址、子网掩码、可用主机数）。（4 分）',
+      a:'示例：192.168.10.0/24，子网掩码 255.255.255.0，可用主机地址 254 个，可满足 60 台计算机的需求（网络地址与广播地址不可分配给主机）。'},
+     {q:'(3) 要限制学生访问游戏网站，可采用什么技术手段？（3 分）',
+      a:'在路由器或防火墙上设置访问控制策略，如域名／URL 过滤、上网行为管理、按时间段限速或断网，并配合校园网统一认证与账号管理。'}
+   ]},
+  {type:'操作', score:15, title:'Python：求 1~100 之间所有偶数的和',
+   mat:'编写程序，计算 1 到 100（含）之间所有偶数的和并输出结果。',
+   subs:[
+     {q:'请写出完整程序代码。',
+      a:'s = 0\nfor i in range(1, 101):\n    if i % 2 == 0:\n        s = s + i\nprint(s)\n\n评分要点：累加变量初始化（3 分）→ 循环范围 range(1,101)（3 分）→ 偶数判断 i % 2 == 0（3 分）→ 累加语句在循环体内且缩进正确（3 分）→ 输出结果 2550（3 分）。'}
+   ]},
+  {type:'操作', score:15, title:'Python：成绩统计',
+   mat:'已知成绩列表 scores = [88, 95, 72, 60, 91, 55]，输出最高分、最低分和平均分（平均分保留一位小数）。',
+   subs:[
+     {q:'请写出完整程序代码。',
+      a:'scores = [88, 95, 72, 60, 91, 55]\nprint("最高分", max(scores))\nprint("最低分", min(scores))\nprint("平均分", round(sum(scores) / len(scores), 1))\n\n评分要点：正确创建列表（3 分）→ max 求最高分（3 分）→ min 求最低分（3 分）→ sum/len 求平均（3 分）→ round 保留一位小数并正确输出（3 分）。'}
+   ]},
+  {type:'操作', score:15, title:'Python：成绩等级判定',
+   mat:'从键盘输入一个成绩，按下列标准输出等级：90 分及以上为“优秀”，80~89 为“良好”，60~79 为“及格”，60 分以下为“不及格”。',
+   subs:[
+     {q:'请写出完整程序代码。',
+      a:'s = float(input("请输入成绩："))\nif s >= 90:\n    print("优秀")\nelif s >= 80:\n    print("良好")\nelif s >= 60:\n    print("及格")\nelse:\n    print("不及格")\n\n评分要点：输入并转换为数值类型（3 分）→ 多分支结构 if-elif-else 正确（4 分）→ 判断条件从高到低、顺序正确（4 分）→ 四种情况输出文字正确、缩进规范（4 分）。'}
+   ]},
+  {type:'操作', score:15, title:'电子表格：成绩表处理',
+   mat:'已有工作表包含“姓名、语文、数学”三列（数据从第 2 行开始），请完成四项操作。',
+   subs:[
+     {q:'(1) 用公式计算每位学生的总分与平均分；（2）按总分从高到低排序；（3）筛选出总分不低于 180 分的学生；（4）用柱形图比较总分前 5 名学生的语文、数学成绩。请写出操作要点。',
+      a:'(1) 在总分单元格输入 =SUM(B2:C2) 并向下填充；平均分输入 =AVERAGE(B2:C2)，设置保留一位小数。\n(2) 选中数据区域 →「数据」→「排序」→ 主要关键字选“总分”→ 次序选“降序”。\n(3) 选中数据区域 →「数据」→「筛选」→ 点击“总分”列筛选箭头 →「数字筛选」→「大于或等于」→ 输入 180。\n(4) 排序后选前 5 行的姓名、语文、数学三列 →「插入」→「柱形图」→ 添加图表标题与图例，调整坐标轴名称。\n\n评分要点：公式使用正确且会填充（4 分）→ 排序关键字与次序正确（4 分）→ 筛选条件设置正确（4 分）→ 图表类型、数据区域、标题图例规范（3 分）。'}
+   ]}
+];
+
+function toggleExBox(id, btn){
+  const box = document.getElementById(id);
+  if(!box) return;
+  const show = box.style.display === 'none';
+  box.style.display = show ? 'block' : 'none';
+  btn.textContent = show ? '隐藏参考答案' : '显示参考答案';
+}
+
+function exBlock(kind){
+  const items = EX.filter(e=>e.type===kind);
+  return items.map((e,n)=>{
+    const idx = EX.indexOf(e);
+    const subs = e.subs.map(s=>`<div class="ex-sub">${esc(s.q)}</div>`).join('');
+    const ans = e.subs.map(s=>esc(s.a)).join('\n\n');
+    return `<div class="ex-item">
+      <div class="ex-t">${n+1}. ${esc(e.title)}（${e.score} 分）</div>
+      <div class="ex-mat">${esc(e.mat)}</div>
+      ${subs}
+      <button class="mini" onclick="toggleExBox('eb${idx}', this)">显示参考答案</button>
+      <div class="ex-ans" id="eb${idx}" style="display:none">${ans}</div>
+    </div>`;
+  }).join('');
+}
+
+function viewEx(){
+  return `
+  <div class="card">
+    <h2 class="sec">综合分析题（每题 10 分）</h2>
+    ${exBlock('综合分析')}
+  </div>
+  <div class="card">
+    <h2 class="sec">操作题（每题 15 分）</h2>
+    ${exBlock('操作')}
+  </div>
+  <div class="card no-print">
+    <button class="btn ghost" style="margin-top:0" onclick="window.print()">打印（不含答案）</button>
+    <button class="btn gray" onclick="goHome()">回到首页</button>
+  </div>
+  <div class="foot">建议：先独立作答，再展开参考答案对照评分要点自评</div>`;
+}
+
+render();
+</script>
+</body>
+</html>
